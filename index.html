@@ -1,0 +1,1053 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contributor Compass | TensorPass AI Connect</title>
+  <meta name="description" content="A practical, source-linked onboarding guide and inline AI assistant for contributors to TensorPass AI Connect.">
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #0b1220;
+      --bg-subtle: #0f1a2e;
+      --surface: #142238;
+      --surface-hover: #1a2c47;
+      --ink: #f3f7ff;
+      --muted: #b9c8df;
+      --accent: #8de7d4;
+      --accent-strong: #c4fff4;
+      --accent-ink: #071e19;
+      --border: #2c415e;
+      --border-strong: #415c82;
+      --focus: #ffd688;
+      --warn-bg: #262013;
+      --warn-border: #8a6d2f;
+      --warn-ink: #ffe5a3;
+      --ok-bg: #0f2924;
+      --ok-border: #2d7a6b;
+      --ok-ink: #a7f3e4;
+      --err-bg: #2c161b;
+      --err-border: #964455;
+      --err-ink: #ffc2ce;
+      --radius: 14px;
+      --radius-sm: 10px;
+      --shadow: 0 12px 32px rgba(0, 0, 0, 0.28);
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+      *,
+      *::before,
+      *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+      }
+    }
+
+    body {
+      margin: 0;
+      background: radial-gradient(circle at top right, #132440 0%, var(--bg) 48%);
+      color: var(--ink);
+      font: 16px/1.65 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: var(--accent);
+      text-underline-offset: 3px;
+    }
+
+    a:hover {
+      color: var(--accent-strong);
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 3px;
+      border-radius: 4px;
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+
+    .wrap {
+      width: min(1080px, calc(100% - 32px));
+      margin-inline: auto;
+    }
+
+    .skip-link {
+      position: absolute;
+      left: -10000px;
+      top: 0;
+      background: var(--focus);
+      color: #111;
+      font-weight: 700;
+      padding: 10px 16px;
+      border-radius: var(--radius-sm);
+      text-decoration: none;
+      z-index: 100;
+    }
+
+    .skip-link:focus {
+      left: 16px;
+      top: 12px;
+    }
+
+    /* Header & Navigation */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(11, 18, 32, 0.88);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px 20px;
+      padding: 14px 0;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-right: auto;
+      color: var(--ink);
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-decoration: none;
+      font-size: 0.95rem;
+    }
+
+    .brand-mark {
+      display: inline-grid;
+      place-items: center;
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: var(--accent);
+      color: var(--accent-ink);
+      font-weight: 900;
+      font-size: 0.85rem;
+    }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 18px;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.94rem;
+      padding: 4px 2px;
+    }
+
+    .nav-links a:hover,
+    .nav-links a:focus-visible {
+      color: var(--accent-strong);
+    }
+
+    /* Typography & Layout */
+    section {
+      padding: 44px 0;
+      border-top: 1px solid var(--border);
+      scroll-margin-top: 72px;
+    }
+
+    .hero {
+      border-top: 0;
+      padding: 56px 0 40px;
+    }
+
+    .eyebrow {
+      margin: 0 0 10px;
+      color: var(--accent);
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      font-size: 0.78rem;
+    }
+
+    h1 {
+      margin: 0 0 16px;
+      font-size: clamp(2.1rem, 6vw, 3.6rem);
+      line-height: 1.08;
+      letter-spacing: -0.02em;
+      max-width: 16ch;
+    }
+
+    h2 {
+      margin: 0 0 12px;
+      font-size: clamp(1.5rem, 3.5vw, 2.05rem);
+      line-height: 1.2;
+      letter-spacing: -0.01em;
+    }
+
+    h3 {
+      margin: 0.45rem 0 0.5rem;
+      font-size: 1.15rem;
+      line-height: 1.3;
+    }
+
+    p {
+      margin: 0 0 14px;
+      color: var(--muted);
+    }
+
+    p:last-child {
+      margin-bottom: 0;
+    }
+
+    .lead {
+      max-width: 64ch;
+      font-size: 1.08rem;
+      color: var(--ink);
+      opacity: 0.9;
+    }
+
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.9em;
+      background: rgba(141, 231, 212, 0.12);
+      color: var(--accent-strong);
+      padding: 2px 6px;
+      border-radius: 6px;
+    }
+
+    /* Buttons */
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      margin-top: 24px;
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 18px;
+      border-radius: var(--radius-sm);
+      border: 1px solid transparent;
+      font: inherit;
+      font-weight: 700;
+      font-size: 0.95rem;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .button-primary {
+      background: var(--accent);
+      color: var(--accent-ink);
+    }
+
+    .button-primary:hover {
+      background: var(--accent-strong);
+      color: var(--accent-ink);
+    }
+
+    .button-secondary {
+      background: var(--surface);
+      border-color: var(--border-strong);
+      color: var(--ink);
+    }
+
+    .button-secondary:hover {
+      background: var(--surface-hover);
+      color: var(--ink);
+    }
+
+    .button-ghost {
+      background: transparent;
+      border-color: var(--border);
+      color: var(--muted);
+      padding: 7px 12px;
+      font-size: 0.85rem;
+    }
+
+    .button-ghost:hover {
+      border-color: var(--border-strong);
+      color: var(--ink);
+    }
+
+    /* Fact Strip */
+    .fact-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 12px;
+      margin-top: 28px;
+      padding: 16px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+    }
+
+    .fact-item strong {
+      display: block;
+      font-size: 0.88rem;
+      color: var(--ink);
+    }
+
+    .fact-item span {
+      display: block;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    /* Cards & Grids */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+      gap: 16px;
+      margin-top: 20px;
+    }
+
+    .card,
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow);
+    }
+
+    .card {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .step-tag {
+      color: var(--accent);
+      font-weight: 800;
+      font-size: 0.8rem;
+      letter-spacing: 0.08em;
+    }
+
+    .card ul {
+      margin: 10px 0 0;
+      padding-left: 18px;
+      color: var(--muted);
+    }
+
+    .card li {
+      margin-bottom: 6px;
+    }
+
+    .card-link {
+      margin-top: auto;
+      padding-top: 14px;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    /* Interactive Checklist */
+    .checklist-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 18px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--accent);
+      transition: width 0.2s ease;
+    }
+
+    .checklist {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 10px;
+    }
+
+    .checklist-item label {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 12px 14px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+    }
+
+    .checklist-item label:hover {
+      border-color: var(--border-strong);
+    }
+
+    .checklist-item input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      margin-top: 3px;
+      accent-color: var(--accent);
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    .checklist-item input:checked + span {
+      color: var(--muted);
+      text-decoration: line-through;
+    }
+
+    .checklist-note {
+      margin-top: 14px;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    /* Assistant Section */
+    .assistant-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-subtle);
+      color: var(--muted);
+    }
+
+    .status-pill[data-state="ready"] {
+      background: var(--ok-bg);
+      border-color: var(--ok-border);
+      color: var(--ok-ink);
+    }
+
+    .status-pill[data-state="fallback"] {
+      background: var(--err-bg);
+      border-color: var(--err-border);
+      color: var(--err-ink);
+    }
+
+    .notice-box {
+      padding: 16px 18px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--warn-border);
+      background: var(--warn-bg);
+      margin-bottom: 18px;
+    }
+
+    .notice-box h3 {
+      margin: 0 0 8px;
+      font-size: 0.96rem;
+      color: var(--warn-ink);
+    }
+
+    .notice-box ul {
+      margin: 0;
+      padding-left: 18px;
+      color: #f3e4c3;
+      font-size: 0.92rem;
+    }
+
+    .notice-box li {
+      margin-bottom: 6px;
+    }
+
+    .notice-box li:last-child {
+      margin-bottom: 0;
+    }
+
+    .chat-shell {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 14px;
+      min-height: 440px;
+    }
+
+    aiconnect-chat {
+      display: block;
+      width: 100%;
+      min-height: 420px;
+    }
+
+    .chat-loading {
+      display: grid;
+      place-items: center;
+      min-height: 180px;
+      text-align: center;
+      padding: 24px;
+      color: var(--muted);
+    }
+
+    .fallback-box {
+      padding: 20px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--err-border);
+      background: var(--err-bg);
+    }
+
+    .fallback-box h3 {
+      margin: 0 0 8px;
+      color: var(--err-ink);
+    }
+
+    .fallback-box p,
+    .fallback-box li {
+      color: #f7dce1;
+    }
+
+    .fallback-box ul {
+      margin: 10px 0 14px;
+      padding-left: 18px;
+    }
+
+    /* Sources Grid */
+    .source-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+      gap: 12px;
+      list-style: none;
+      margin: 20px 0 0;
+      padding: 0;
+    }
+
+    .source-list a {
+      display: block;
+      height: 100%;
+      padding: 16px 18px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      text-decoration: none;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .source-list a:hover {
+      background: var(--surface-hover);
+      border-color: var(--accent);
+    }
+
+    .source-title {
+      display: block;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 4px;
+    }
+
+    .source-desc {
+      display: block;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    /* Footer */
+    .site-footer {
+      border-top: 1px solid var(--border);
+      padding: 26px 0 40px;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    @media (max-width: 640px) {
+      .hero {
+        padding-top: 36px;
+      }
+      section {
+        padding: 32px 0;
+      }
+      .card,
+      .panel {
+        padding: 18px;
+      }
+    }
+  </style>
+  <script
+    id="aiconnect-sdk"
+    src="https://cdn.jsdelivr.net/npm/@tensorpass/aiconnect-elements@0.1/dist/aiconnect-elements.js"
+    defer
+    onerror="window.__aicSdkFailed = true;"
+  ></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <nav class="wrap nav" aria-label="Primary navigation">
+      <a class="brand" href="#top">
+        <span class="brand-mark" aria-hidden="true">CC</span>
+        <span>CONTRIBUTOR COMPASS</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="#path">Contribution path</a></li>
+        <li><a href="#checklist">PR checklist</a></li>
+        <li><a href="#assistant">AI assistant</a></li>
+        <li><a href="#sources">Official sources</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main" class="wrap">
+    <section id="top" class="hero" aria-labelledby="hero-title">
+      <p class="eyebrow">TensorPass AI Connect / Contributor Onboarding</p>
+      <h1 id="hero-title">Make your first contribution count.</h1>
+      <p class="lead">
+        A practical, source-linked guide for contributing to <strong>TensorPass AI Connect</strong>—from
+        orienting yourself in the repository and claiming an issue to opening a focused, well-tested pull request.
+      </p>
+      <div class="actions">
+        <a class="button button-primary" href="#path">Explore the path</a>
+        <a class="button button-secondary" href="#assistant">Open AI assistant</a>
+        <a class="button button-ghost" href="https://github.com/tensorpass/aiconnect" target="_blank" rel="noopener noreferrer">
+          View repository &#8599;
+        </a>
+      </div>
+
+      <div class="fact-strip" aria-label="Repository quick facts">
+        <div class="fact-item">
+          <strong>License</strong>
+          <span>Apache License 2.0 (SDK packages &amp; WordPress plugin)</span>
+        </div>
+        <div class="fact-item">
+          <strong>Core Packages</strong>
+          <span><code>aiconnect</code>, <code>-react</code>, <code>-elements</code>, <code>-design</code></span>
+        </div>
+        <div class="fact-item">
+          <strong>Issue Claiming</strong>
+          <span>Comment <code>/claim</code> (7-day window, max 2 open claims)</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="path" aria-labelledby="path-title">
+      <p class="eyebrow">Your Path</p>
+      <h2 id="path-title">A focused contribution, step by step</h2>
+      <p>Follow the official repository workflow so your effort aligns with maintainer expectations.</p>
+
+      <div class="grid-2">
+        <article class="card">
+          <span class="step-tag">01 / ORIENT</span>
+          <h3>Understand the project</h3>
+          <p>Read the repository README and contribution guide before making changes. Run the documented local setup and tests.</p>
+          <ul>
+            <li>Review how AI Connect bridges sites to a visitor's AI Wallet or OpenRouter account.</li>
+            <li>Locate the package relevant to your change (core SDK, React, Web Components, design tokens, or WordPress plugin).</li>
+          </ul>
+          <a class="card-link" href="https://github.com/tensorpass/aiconnect" target="_blank" rel="noopener noreferrer">
+            Read the README &#8599;
+          </a>
+        </article>
+
+        <article class="card">
+          <span class="step-tag">02 / FIND</span>
+          <h3>Choose an unclaimed scope</h3>
+          <p>Browse open issues and linked pull requests to find a task that matches your skills and is not already being worked on.</p>
+          <ul>
+            <li>Check existing comments and linked PRs so you do not duplicate active work.</li>
+            <li>For security vulnerabilities, never open a public issue—email <code>security@tensorpass.app</code> per the security policy.</li>
+          </ul>
+          <a class="card-link" href="https://github.com/tensorpass/aiconnect/issues" target="_blank" rel="noopener noreferrer">
+            Browse open issues &#8599;
+          </a>
+        </article>
+
+        <article class="card">
+          <span class="step-tag">03 / CLAIM</span>
+          <h3>Align before coding</h3>
+          <p>Follow <code>CONTRIBUTING.md</code> to claim an issue and confirm approach before investing time in a large diff.</p>
+          <ul>
+            <li>When nobody holds an issue, comment <code>/claim</code> on it.</li>
+            <li>Claims assign the issue for 7 days, and each contributor can hold at most 2 issues at once.</li>
+          </ul>
+          <a class="card-link" href="https://github.com/tensorpass/aiconnect/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener noreferrer">
+            Read CONTRIBUTING.md &#8599;
+          </a>
+        </article>
+
+        <article class="card">
+          <span class="step-tag">04 / SHIP</span>
+          <h3>Build, test, and review</h3>
+          <p>Keep your pull request narrowly scoped to the issue, include tests for your changes, and respond constructively to review feedback.</p>
+          <ul>
+            <li>Reference the issue in your pull request description so maintainers can track context.</li>
+            <li>Verify build and test checks pass locally before requesting review.</li>
+          </ul>
+          <a class="card-link" href="https://github.com/tensorpass/aiconnect/blob/main/examples/web-components/index.html" target="_blank" rel="noopener noreferrer">
+            Inspect Web Components example &#8599;
+          </a>
+        </article>
+      </div>
+    </section>
+
+    <section id="checklist" aria-labelledby="checklist-title">
+      <p class="eyebrow">Self-Check</p>
+      <div class="panel">
+        <div class="checklist-header">
+          <div>
+            <h2 id="checklist-title">Pre-PR readiness checklist</h2>
+            <p id="checklist-status" aria-live="polite">0 of 5 steps checked</p>
+          </div>
+          <button type="button" class="button button-ghost" id="reset-checklist">Reset checklist</button>
+        </div>
+
+        <div
+          class="progress-track"
+          role="progressbar"
+          aria-label="Contribution checklist progress"
+          aria-valuemin="0"
+          aria-valuemax="5"
+          aria-valuenow="0"
+          id="checklist-progressbar"
+        >
+          <div class="progress-fill" id="checklist-fill"></div>
+        </div>
+
+        <ul class="checklist" id="checklist-items">
+          <li class="checklist-item">
+            <label>
+              <input type="checkbox" data-step="read-docs">
+              <span>I have read the official README and <code>CONTRIBUTING.md</code>.</span>
+            </label>
+          </li>
+          <li class="checklist-item">
+            <label>
+              <input type="checkbox" data-step="claimed-issue">
+              <span>I verified the issue is unclaimed and followed the <code>/claim</code> workflow (max 2 active claims).</span>
+            </label>
+          </li>
+          <li class="checklist-item">
+            <label>
+              <input type="checkbox" data-step="focused-diff">
+              <span>My changes are focused on a single issue without unrelated edits.</span>
+            </label>
+          </li>
+          <li class="checklist-item">
+            <label>
+              <input type="checkbox" data-step="tests-pass">
+              <span>I added or updated tests and ran the repository checks locally.</span>
+            </label>
+          </li>
+          <li class="checklist-item">
+            <label>
+              <input type="checkbox" data-step="pr-links-issue">
+              <span>My pull request links the target issue and contains no secrets or private credentials.</span>
+            </label>
+          </li>
+        </ul>
+
+        <p class="checklist-note">
+          Checklist state stays in your browser tab only (<code>sessionStorage</code>) and is never sent anywhere.
+        </p>
+      </div>
+    </section>
+
+    <section id="assistant" aria-labelledby="assistant-title">
+      <p class="eyebrow">Interactive Helper</p>
+      <div class="assistant-top">
+        <div>
+          <h2 id="assistant-title">AI Connect Contributor Assistant</h2>
+          <p>Ask general questions about TensorPass AI Connect concepts, packages, and contribution workflow.</p>
+        </div>
+        <span id="sdk-status" class="status-pill" data-state="loading" aria-live="polite">
+          Checking AI Connect SDK…
+        </span>
+      </div>
+
+      <div class="panel">
+        <div class="notice-box" role="note" aria-label="Important assistant disclosures">
+          <h3>Before you chat</h3>
+          <ul>
+            <li><strong>Chat access:</strong> A public site key is configured for testing. Free answers may be available; a connected account may be needed for further use.</li>
+            <li><strong>No live repository access:</strong> No MCP server is connected (<code>mcp</code> is intentionally omitted). The assistant cannot read live GitHub issues, pull requests, or current <code>/claim</code> status—always verify answers against the official sources below.</li>
+            <li><strong>Privacy:</strong> Do not paste API keys, passwords, private code, or unpublished security reports into the chat. Messages are sent to the AI provider you connect.</li>
+          </ul>
+        </div>
+
+        <div class="chat-shell" id="chat-shell">
+          <div id="chat-loading" class="chat-loading" hidden>
+            <p>Loading official <code>@tensorpass/aiconnect-elements@0.1</code> web component…</p>
+          </div>
+
+          <div id="chat-mount">
+            <aiconnect-chat site-key="tpk_yk83fBN7BF7nnbb1bl_bJyUB"
+              id="contributor-chat"
+              variant="inline"
+              placeholder="Ask about AI Connect packages, setup concepts, or contribution steps…"
+              system="You are a concise, accurate onboarding assistant for contributors to TensorPass AI Connect (https://github.com/tensorpass/aiconnect). Help contributors understand the SDK architecture (@tensorpass/aiconnect, @tensorpass/aiconnect-react, @tensorpass/aiconnect-elements, @tensorpass/aiconnect-design, and the WordPress plugin) and general contribution workflow. Strict limits: you have NO live access to GitHub, current issue state, pull requests, or /claim assignments because no MCP server is connected. Never invent issue numbers, live status, credentials, or undocumented APIs. Always advise contributors to verify details against the official README, CONTRIBUTING.md, and docs at https://tensorpass.app/docs. Direct security vulnerability reports to security@tensorpass.app rather than public issues."
+              suggestions='["What are the four npm packages in AI Connect?","How does the /claim workflow work in CONTRIBUTING.md?","What should I verify before opening a pull request?","How does AI Connect communicate with AI Wallet?"]'
+            ></aiconnect-chat>
+          </div>
+
+          <div id="chat-fallback" class="fallback-box" role="alert" hidden>
+            <h3>Inline AI Connect chat could not load</h3>
+            <p>
+              The <code>@tensorpass/aiconnect-elements@0.1</code> script from jsDelivr did not initialize.
+              This can happen when offline, when a network or ad-blocker blocks <code>cdn.jsdelivr.net</code>,
+              or when opening the file directly via <code>file://</code> instead of a local HTTP server.
+            </p>
+            <ul>
+              <li>Serve this file over <code>http://localhost</code> (for example, <code>python3 -m http.server 8000</code>) and reload.</li>
+              <li>Check your network connection and browser console for blocked requests to <code>cdn.jsdelivr.net</code>.</li>
+              <li>Use the official links below directly—all onboarding steps work without the chat.</li>
+            </ul>
+            <div class="actions">
+              <a class="button button-secondary" href="https://github.com/tensorpass/aiconnect/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener noreferrer">
+                Open CONTRIBUTING.md &#8599;
+              </a>
+              <a class="button button-ghost" href="https://tensorpass.app/docs/modules/web-components" target="_blank" rel="noopener noreferrer">
+                Web Components docs &#8599;
+              </a>
+            </div>
+          </div>
+
+          <noscript>
+            <div class="fallback-box" role="alert">
+              <h3>JavaScript is required for the inline AI chat</h3>
+              <p>
+                Enable JavaScript to load the official <code>aiconnect-chat</code> web component, or continue using the
+                contribution path and official links on this page.
+              </p>
+            </div>
+          </noscript>
+        </div>
+      </div>
+    </section>
+
+    <section id="sources" aria-labelledby="sources-title">
+      <p class="eyebrow">Source of Truth</p>
+      <h2 id="sources-title">Official project links</h2>
+      <p>Always verify workflow rules, open issues, and API details directly against the official TensorPass AI Connect sources.</p>
+
+      <ul class="source-list">
+        <li>
+          <a href="https://github.com/tensorpass/aiconnect" target="_blank" rel="noopener noreferrer">
+            <span class="source-title">Repository &amp; README &#8599;</span>
+            <span class="source-desc">Overview, package architecture, installation, and quickstarts.</span>
+          </a>
+        </li>
+        <li>
+          <a href="https://github.com/tensorpass/aiconnect/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener noreferrer">
+            <span class="source-title">Contribution Guide &#8599;</span>
+            <span class="source-desc">Official <code>/claim</code> rules, scope alignment, and PR guidelines.</span>
+          </a>
+        </li>
+        <li>
+          <a href="https://github.com/tensorpass/aiconnect/issues" target="_blank" rel="noopener noreferrer">
+            <span class="source-title">Open Issues &#8599;</span>
+            <span class="source-desc">Current bug reports, feature requests, and unclaimed tasks.</span>
+          </a>
+        </li>
+        <li>
+          <a href="https://github.com/tensorpass/aiconnect/blob/main/examples/web-components/index.html" target="_blank" rel="noopener noreferrer">
+            <span class="source-title">Web Components Example &#8599;</span>
+            <span class="source-desc">Reference HTML integration for <code>aiconnect-chat</code>.</span>
+          </a>
+        </li>
+        <li>
+          <a href="https://tensorpass.app/docs" target="_blank" rel="noopener noreferrer">
+            <span class="source-title">AI Connect Documentation &#8599;</span>
+            <span class="source-desc">SDK guides, wallet protocol, guards, and security model.</span>
+          </a>
+        </li>
+        <li>
+          <a href="https://github.com/tensorpass/aiconnect/security" target="_blank" rel="noopener noreferrer">
+            <span class="source-title">Security Policy &#8599;</span>
+            <span class="source-desc">Scope and private vulnerability reporting via <code>security@tensorpass.app</code>.</span>
+          </a>
+        </li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <span>Contributor Compass — independent onboarding companion for TensorPass AI Connect.</span>
+      <span>No MCP server, secret keys, or credentials embedded.</span>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      "use strict";
+
+      /* 1. Interactive Pre-PR Checklist (session-only, no network calls) */
+      var STORAGE_KEY = "aiconnect-contributor-checklist-v1";
+      var checkboxes = Array.prototype.slice.call(
+        document.querySelectorAll('#checklist-items input[type="checkbox"]')
+      );
+      var statusText = document.getElementById("checklist-status");
+      var progressBar = document.getElementById("checklist-progressbar");
+      var progressFill = document.getElementById("checklist-fill");
+      var resetBtn = document.getElementById("reset-checklist");
+
+      function loadChecklistState() {
+        try {
+          var raw = window.sessionStorage.getItem(STORAGE_KEY);
+          if (!raw) return;
+          var saved = JSON.parse(raw);
+          checkboxes.forEach(function (box) {
+            var key = box.getAttribute("data-step");
+            if (key && typeof saved[key] === "boolean") {
+              box.checked = saved[key];
+            }
+          });
+        } catch (_) {
+          /* Ignore storage restrictions */
+        }
+      }
+
+      function saveChecklistState() {
+        try {
+          var state = {};
+          checkboxes.forEach(function (box) {
+            state[box.getAttribute("data-step")] = box.checked;
+          });
+          window.sessionStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (_) {
+          /* Ignore storage restrictions */
+        }
+      }
+
+      function updateChecklistUI() {
+        var total = checkboxes.length;
+        var done = checkboxes.filter(function (box) {
+          return box.checked;
+        }).length;
+        var pct = total > 0 ? Math.round((done / total) * 100) : 0;
+
+        statusText.textContent =
+          done === total
+            ? "All " + total + " steps checked — ready to open your PR."
+            : done + " of " + total + " steps checked";
+        progressBar.setAttribute("aria-valuenow", String(done));
+        progressFill.style.width = pct + "%";
+      }
+
+      loadChecklistState();
+      updateChecklistUI();
+
+      checkboxes.forEach(function (box) {
+        box.addEventListener("change", function () {
+          saveChecklistState();
+          updateChecklistUI();
+        });
+      });
+
+      resetBtn.addEventListener("click", function () {
+        checkboxes.forEach(function (box) {
+          box.checked = false;
+        });
+        saveChecklistState();
+        updateChecklistUI();
+      });
+
+      /* 2. AI Connect SDK Lifecycle & Graceful Fallback */
+      var sdkScript = document.getElementById("aiconnect-sdk");
+      var sdkStatus = document.getElementById("sdk-status");
+      var chatLoading = document.getElementById("chat-loading");
+      var chatMount = document.getElementById("chat-mount");
+      var chatFallback = document.getElementById("chat-fallback");
+      var settled = false;
+
+      function markReady() {
+        if (settled) return;
+        settled = true;
+        chatLoading.hidden = true;
+        chatFallback.hidden = true;
+        chatMount.hidden = false;
+        sdkStatus.dataset.state = "ready";
+        sdkStatus.textContent = "AI Connect SDK ready";
+      }
+
+      function markFallback() {
+        if (settled) return;
+        settled = true;
+        chatLoading.hidden = true;
+        chatMount.hidden = true;
+        chatFallback.hidden = false;
+        sdkStatus.dataset.state = "fallback";
+        sdkStatus.textContent = "SDK unavailable — fallback shown";
+      }
+
+      if (!("customElements" in window)) {
+        markFallback();
+        return;
+      }
+
+      if (window.customElements.get("aiconnect-chat")) {
+        markReady();
+        return;
+      }
+
+      if (window.__aicSdkFailed) {
+        markFallback();
+        return;
+      }
+
+      chatLoading.hidden = false;
+
+      if (sdkScript) {
+        sdkScript.addEventListener("error", markFallback);
+      }
+
+      window.customElements.whenDefined("aiconnect-chat").then(markReady);
+
+      window.setTimeout(function () {
+        if (!settled && !window.customElements.get("aiconnect-chat")) {
+          markFallback();
+        }
+      }, 6500);
+    })();
+  </script>
+</body>
+</html>
