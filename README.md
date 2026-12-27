@@ -30,7 +30,7 @@ Serve the directory over HTTP rather than opening `index.html` via `file://` by 
 
 ## Current Status & Limitations
 
-- **Live AI unverified:** In testing on Chrome and Edge, the `aiconnect-chat` widget loaded from the same-origin `package/dist/` bundle, but sample prompts failed to reach TensorPass. No successful AI response has been verified yet.
+- **Intermittent live AI availability:** Earlier tests on Chrome and Edge failed to reach TensorPass. On December 27, 2026, on the live GitHub Pages origin in Chrome, the preset question about the four npm packages initially returned "TensorPass could not be reached"; on retry, the challenge, pass, and chat requests returned HTTP 200 and displayed a verified answer listing `@tensorpass/aiconnect`, `@tensorpass/aiconnect-react`, `@tensorpass/aiconnect-elements`, and `@tensorpass/aiconnect-design`. This single successful retry does not establish ongoing reliability or identify the cause of the earlier failures.
 - **No live repository access:** `mcp` is intentionally omitted because no MCP server is connected. The chat cannot inspect live GitHub issues, pull requests, or active `/claim` assignments.
 - **External dependency & sign-in:** Live chat responses depend on external TensorPass connectivity and may require AI Wallet or OpenRouter sign-in depending on the flow used. Always verify answers against the official sources.
 
