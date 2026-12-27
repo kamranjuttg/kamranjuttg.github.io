@@ -614,7 +614,7 @@
   </style>
   <script
     id="aiconnect-sdk"
-    src="https://cdn.jsdelivr.net/npm/@tensorpass/aiconnect-elements@0.1/dist/aiconnect-elements.js"
+    src="./package/dist/aiconnect-elements.js"
     defer
     onerror="window.__aicSdkFailed = true;"
   ></script>
@@ -811,6 +811,9 @@
             <li><strong>No live repository access:</strong> No MCP server is connected (<code>mcp</code> is intentionally omitted). The assistant cannot read live GitHub issues, pull requests, or current <code>/claim</code> status—always verify answers against the official sources below.</li>
             <li><strong>Privacy:</strong> Do not paste API keys, passwords, private code, or unpublished security reports into the chat. Messages are sent to the AI provider you connect.</li>
           </ul>
+          <p role="note">
+  <strong>AI chat availability:</strong> Live AI responses depend on external TensorPass connectivity and are not guaranteed to work on every network. If a prompt cannot reach TensorPass, retry later or use the official links below.
+</p>
         </div>
 
         <div class="chat-shell" id="chat-shell">
